@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@keyframes ontrack-timeline-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(59 130 246 / 0.35);
+    border-color: rgb(59 130 246 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(59 130 246 / 0);
+    border-color: rgb(39 39 42);
+  }
+}
+
+.ontrack-timeline-panel-flash {
+  animation: ontrack-timeline-ring 1.15s ease-out 1;
+}
+
+@keyframes ontrack-row-fade {
+  0% {
+    background-color: rgb(16 185 129 / 0.14);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.ontrack-row-updated {
+  animation: ontrack-row-fade 2.2s ease-out 1;
+  border-radius: 0.5rem;
+}

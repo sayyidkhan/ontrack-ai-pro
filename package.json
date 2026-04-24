@@ -1,0 +1,35 @@
+{
+  "name": "ontrack-ai",
+  "version": "0.0.1",
+  "private": true,
+  "description": "OnTrack AI — self-updating execution intelligence system",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:*",
+    "dev:api": "npm --workspace @ontrack/api run dev",
+    "dev:web": "npm --workspace @ontrack/web run dev",
+    "dev:mcp": "npm --workspace @ontrack/mcp-server run dev",
+    "build": "npm-run-all build:shared build:api build:web build:mcp",
+    "build:shared": "npm --workspace @ontrack/shared run build",
+    "build:api": "npm --workspace @ontrack/api run build",
+    "build:web": "npm --workspace @ontrack/web run build",
+    "build:mcp": "npm --workspace @ontrack/mcp-server run build",
+    "typecheck": "npm-run-all --parallel typecheck:*",
+    "typecheck:shared": "npm --workspace @ontrack/shared run typecheck",
+    "typecheck:api": "npm --workspace @ontrack/api run typecheck",
+    "typecheck:web": "npm --workspace @ontrack/web run typecheck",
+    "typecheck:mcp": "npm --workspace @ontrack/mcp-server run typecheck",
+    "db:push": "npm --workspace @ontrack/api run db:push",
+    "db:studio": "npm --workspace @ontrack/api run db:studio"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  }
+}
